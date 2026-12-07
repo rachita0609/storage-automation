@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
 from datetime import datetime
-from ..models import NormalizedStorage, UtilizationStatus
+from ..models import NormalizedStorage
 
 
 class BaseNormalizer(ABC):

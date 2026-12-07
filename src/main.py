@@ -1,6 +1,5 @@
 import logging
 import sys
-from pathlib import Path
 
 from .config import Config
 from .collectors.file_collector import FileCollector

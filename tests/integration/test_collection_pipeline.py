@@ -3,7 +3,6 @@ Integration tests for collection pipeline.
 Tests interaction between collectors, normalizers, and analyzers.
 """
 import pytest
-from pathlib import Path
 from src.collectors.file_collector import FileCollector
 from src.normalizers import NetAppNormalizer, PowerScaleNormalizer, AWSNormalizer
 from src.analyzers.storage_analyzer import StorageAnalyzer

@@ -1,5 +1,4 @@
 import pytest
-from datetime import datetime
 from src.normalizers import NetAppNormalizer, PowerScaleNormalizer, AWSNormalizer
 from src.models import UtilizationStatus
 

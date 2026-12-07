@@ -1,6 +1,4 @@
-import pytest
 import json
-from pathlib import Path
 from src.collectors.file_collector import FileCollector
 from src.models import CollectionStatus
 

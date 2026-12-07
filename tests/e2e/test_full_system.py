@@ -2,7 +2,6 @@
 End-to-end tests for complete system.
 Tests the entire flow from data files to reports.
 """
-import pytest
 import json
 from pathlib import Path
 import subprocess
@@ -92,8 +91,6 @@ class TestFullSystem:
             }, f)
         
         # Import and run with test config
-        from src.config import Config
-        from src.main import main as run_main
         
         # Note: This would need main() to accept config parameter
         # For now, this test verifies the concept
