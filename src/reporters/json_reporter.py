@@ -1,11 +1,11 @@
 import json
-from pathlib import Path
-from typing import Dict, Any
 from datetime import datetime
+from pathlib import Path
+from typing import Any
 
 
 class JSONReporter:
-    def generate(self, summary: Dict[Any, Any], resources: list, failed_systems: list, output_path: Path):
+    def generate(self, summary: dict[Any, Any], resources: list, failed_systems: list, output_path: Path):
         report = {
             'generated_at': datetime.now().isoformat(),
             'summary': summary,
@@ -33,9 +33,9 @@ class JSONReporter:
                 for f in failed_systems
             ]
         }
-        
+
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with open(output_path, 'w') as f:
             json.dump(report, f, indent=2)
-        
+
         return output_path

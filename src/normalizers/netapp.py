@@ -1,10 +1,10 @@
-from typing import List
-from .base import BaseNormalizer
+
 from ..models import NormalizedStorage, UtilizationStatus
+from .base import BaseNormalizer
 
 
 class NetAppNormalizer(BaseNormalizer):
-    def normalize(self, raw_data: dict) -> List[NormalizedStorage]:
+    def normalize(self, raw_data: dict) -> list[NormalizedStorage]:
         """
         Normalize NetApp data from assessment format.
         Assessment format has 'volumes' array with size_bytes and used_bytes.
@@ -12,18 +12,18 @@ class NetAppNormalizer(BaseNormalizer):
         """
         results = []
         cluster_name = raw_data.get('cluster', {}).get('name', 'unknown')
-        
+
         volumes = raw_data.get('volumes', [])
         for vol in volumes:
             size_bytes = vol.get('size_bytes')
             used_bytes = vol.get('used_bytes')
-            
+
             # Convert to TB (handles strings like "2.25 TiB" and negative values)
             capacity_tb = self._convert_to_tb(size_bytes, 'bytes')
             used_tb = self._convert_to_tb(used_bytes, 'bytes')
-            
+
             # Calculate utilization only if both values are valid
-            if isinstance(used_bytes, (int, float)) and isinstance(size_bytes, (int, float)):
+            if isinstance(used_bytes, int | float) and isinstance(size_bytes, int | float):
                 # Sanity check: used should not exceed total
                 if used_bytes > size_bytes:
                     utilization = None
@@ -31,7 +31,7 @@ class NetAppNormalizer(BaseNormalizer):
                     utilization = self._calculate_utilization(used_bytes, size_bytes)
             else:
                 utilization = None
-            
+
             normalized = NormalizedStorage(
                 platform="NetApp",
                 system=cluster_name,
@@ -54,5 +54,5 @@ class NetAppNormalizer(BaseNormalizer):
             )
             normalized.status = normalized.classify_status()
             results.append(normalized)
-        
+
         return results

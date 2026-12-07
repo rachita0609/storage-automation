@@ -1,10 +1,10 @@
-from typing import List
-from .base import BaseNormalizer
+
 from ..models import NormalizedStorage, UtilizationStatus
+from .base import BaseNormalizer
 
 
 class PowerScaleNormalizer(BaseNormalizer):
-    def normalize(self, raw_data: dict) -> List[NormalizedStorage]:
+    def normalize(self, raw_data: dict) -> list[NormalizedStorage]:
         """
         Normalize PowerScale data from assessment format.
         Assessment format has 'systems' array with 'pools' sub-arrays.
@@ -12,21 +12,21 @@ class PowerScaleNormalizer(BaseNormalizer):
         """
         results = []
         systems = raw_data.get('systems', [])
-        
+
         for system in systems:
             system_name = system.get('system', 'unknown')
             pools = system.get('pools', [])
             region = system.get('region', 'unknown')
-            
+
             for pool in pools:
                 # PowerScale gives total and available, need to calculate used
                 total_tb = pool.get('total_tb')
                 available_tb = pool.get('available_tb')
-                
+
                 # Convert to TB (might be strings like "300 TB")
                 total_tb_converted = self._convert_to_tb(total_tb, 'tb')
                 available_tb_converted = self._convert_to_tb(available_tb, 'tb')
-                
+
                 # Calculate used capacity
                 if total_tb_converted is not None and available_tb_converted is not None:
                     # Handle negative available (edge case in assessment data)
@@ -44,7 +44,7 @@ class PowerScaleNormalizer(BaseNormalizer):
                 else:
                     used_tb = None
                     utilization = None
-                
+
                 normalized = NormalizedStorage(
                     platform="PowerScale",
                     system=system_name,
@@ -65,5 +65,5 @@ class PowerScaleNormalizer(BaseNormalizer):
                 )
                 normalized.status = normalized.classify_status()
                 results.append(normalized)
-        
+
         return results

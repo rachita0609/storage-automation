@@ -1,21 +1,21 @@
-import os
 import json
-from typing import Dict, Any
+import os
 from pathlib import Path
+from typing import Any
 
 
 class Config:
     def __init__(self, config_path: str = "config.json"):
         self.config_path = config_path
         self.config = self._load_config()
-    
-    def _load_config(self) -> Dict[str, Any]:
+
+    def _load_config(self) -> dict[str, Any]:
         if os.path.exists(self.config_path):
-            with open(self.config_path, 'r') as f:
+            with open(self.config_path) as f:
                 return json.load(f)
         return self._default_config()
-    
-    def _default_config(self) -> Dict[str, Any]:
+
+    def _default_config(self) -> dict[str, Any]:
         return {
             "data_directory": "data",
             "output_directory": "output",
@@ -29,22 +29,22 @@ class Config:
                 "critical": 90
             }
         }
-    
+
     def get(self, key: str, default: Any = None) -> Any:
         return self.config.get(key, default)
-    
+
     @property
     def data_dir(self) -> Path:
         return Path(self.get("data_directory", "data"))
-    
+
     @property
     def output_dir(self) -> Path:
         path = Path(self.get("output_directory", "output"))
         path.mkdir(exist_ok=True)
         return path
-    
+
     @property
-    def thresholds(self) -> Dict[str, float]:
+    def thresholds(self) -> dict[str, float]:
         """Get utilization thresholds for status classification"""
         return self.get("thresholds", {
             "warning": 80,

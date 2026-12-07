@@ -1,6 +1,6 @@
-from enum import Enum
-from typing import Optional
 from datetime import datetime
+from enum import Enum
+
 from pydantic import BaseModel, Field
 
 
@@ -23,9 +23,9 @@ class NormalizedStorage(BaseModel):
     platform: str
     system: str
     resource: str
-    capacity_tb: Optional[float] = None
-    used_tb: Optional[float] = None
-    utilization_percent: Optional[float] = None
+    capacity_tb: float | None = None
+    used_tb: float | None = None
+    utilization_percent: float | None = None
     status: UtilizationStatus
     timestamp: datetime
     metadata: dict = Field(default_factory=dict)
@@ -33,22 +33,22 @@ class NormalizedStorage(BaseModel):
     def classify_status(self, thresholds: dict = None) -> UtilizationStatus:
         """
         Classify utilization status based on configurable thresholds.
-        
+
         Args:
             thresholds: Dict with 'warning', 'high', 'critical' keys.
                        If None, uses thresholds from config.json
-        
+
         Returns:
             UtilizationStatus enum value
         """
         if self.utilization_percent is None:
             return UtilizationStatus.UNKNOWN
-        
+
         # Get thresholds from config if not provided
         if thresholds is None:
             from .config import get_config
             thresholds = get_config().thresholds
-        
+
         # Classify based on thresholds (checked in descending order)
         if self.utilization_percent >= thresholds.get('critical', 90):
             return UtilizationStatus.CRITICAL
@@ -64,6 +64,6 @@ class CollectionResult(BaseModel):
     system: str
     platform: str
     status: CollectionStatus
-    data: Optional[dict] = None
-    error: Optional[str] = None
+    data: dict | None = None
+    error: str | None = None
     timestamp: datetime = Field(default_factory=datetime.now)

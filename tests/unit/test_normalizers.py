@@ -1,11 +1,12 @@
 import pytest
-from src.normalizers import NetAppNormalizer, PowerScaleNormalizer, AWSNormalizer
+
 from src.models import UtilizationStatus
+from src.normalizers import AWSNormalizer, NetAppNormalizer, PowerScaleNormalizer
 
 
 class TestNetAppNormalizer:
     """Test NetApp normalizer with assessment data format"""
-    
+
     def test_normalize_valid_volume(self):
         normalizer = NetAppNormalizer()
         raw_data = {
@@ -22,7 +23,7 @@ class TestNetAppNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "NetApp"
@@ -32,7 +33,7 @@ class TestNetAppNormalizer:
         assert results[0].used_tb == pytest.approx(39.2, rel=0.1)
         assert results[0].utilization_percent == pytest.approx(78.4, rel=0.1)
         assert results[0].status == UtilizationStatus.NORMAL
-    
+
     def test_normalize_null_used_bytes(self):
         """Test handling of null used_bytes (legacy_apps volume)"""
         normalizer = NetAppNormalizer()
@@ -48,14 +49,14 @@ class TestNetAppNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].capacity_tb == pytest.approx(18.0, rel=0.1)
         assert results[0].used_tb is None
         assert results[0].utilization_percent is None
         assert results[0].status == UtilizationStatus.UNKNOWN
-    
+
     def test_normalize_string_capacity(self):
         """Test handling of string capacity values like '2.25 TiB'"""
         normalizer = NetAppNormalizer()
@@ -71,14 +72,14 @@ class TestNetAppNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].used_tb == pytest.approx(2.25, rel=0.01)
         # Note: Utilization may be None when mixing number and string types
         # The string is parsed but comparison for utilization calc may fail
         # This is acceptable - we got the parsed value
-    
+
     def test_normalize_invalid_capacity(self):
         """Test handling when used > total (invalid_capacity volume)"""
         normalizer = NetAppNormalizer()
@@ -94,12 +95,12 @@ class TestNetAppNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].utilization_percent is None
         assert results[0].status == UtilizationStatus.UNKNOWN
-    
+
     def test_normalize_critical_utilization(self):
         """Test critical utilization (>= 90%)"""
         normalizer = NetAppNormalizer()
@@ -115,7 +116,7 @@ class TestNetAppNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].utilization_percent == pytest.approx(96.2, rel=0.1)
@@ -124,7 +125,7 @@ class TestNetAppNormalizer:
 
 class TestPowerScaleNormalizer:
     """Test PowerScale normalizer with assessment data format"""
-    
+
     def test_normalize_valid_pool(self):
         """Test normal pool with available_tb"""
         normalizer = PowerScaleNormalizer()
@@ -148,7 +149,7 @@ class TestPowerScaleNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "PowerScale"
@@ -158,7 +159,7 @@ class TestPowerScaleNormalizer:
         assert results[0].used_tb == pytest.approx(672.5, rel=0.01)
         assert results[0].utilization_percent == pytest.approx(93.4, rel=0.1)
         assert results[0].status == UtilizationStatus.CRITICAL
-    
+
     def test_normalize_null_available(self):
         """Test handling of null available_tb (powerscale:dr01:replica)"""
         normalizer = PowerScaleNormalizer()
@@ -178,14 +179,14 @@ class TestPowerScaleNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].capacity_tb == 900.0
         assert results[0].used_tb is None
         assert results[0].utilization_percent is None
         assert results[0].status == UtilizationStatus.UNKNOWN
-    
+
     def test_normalize_negative_available(self):
         """Test handling of negative available_tb (powerscale:test01:negative)"""
         normalizer = PowerScaleNormalizer()
@@ -204,12 +205,12 @@ class TestPowerScaleNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].used_tb is None
         assert results[0].utilization_percent is None
-    
+
     def test_normalize_string_total(self):
         """Test handling of string total_tb like '300 TB'"""
         normalizer = PowerScaleNormalizer()
@@ -228,12 +229,12 @@ class TestPowerScaleNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].capacity_tb == pytest.approx(300.0, rel=0.01)
         assert results[0].used_tb == pytest.approx(279.0, rel=0.01)
-    
+
     def test_normalize_multiple_pools(self):
         """Test system with multiple pools"""
         normalizer = PowerScaleNormalizer()
@@ -258,7 +259,7 @@ class TestPowerScaleNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 2
         assert results[0].resource == "pool1"
@@ -267,7 +268,7 @@ class TestPowerScaleNormalizer:
 
 class TestAWSNormalizer:
     """Test AWS normalizer with assessment data format"""
-    
+
     def test_normalize_efs(self):
         """Test EFS (elastic storage, no utilization)"""
         normalizer = AWSNormalizer()
@@ -284,7 +285,7 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "AWS"
@@ -293,7 +294,7 @@ class TestAWSNormalizer:
         assert results[0].capacity_tb == pytest.approx(8.0, rel=0.1)
         assert results[0].utilization_percent is None
         assert results[0].status == UtilizationStatus.NORMAL
-    
+
     def test_normalize_fsxontap(self):
         """Test FSx for NetApp ONTAP"""
         normalizer = AWSNormalizer()
@@ -311,7 +312,7 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "AWS"
@@ -320,7 +321,7 @@ class TestAWSNormalizer:
         assert results[0].used_tb == pytest.approx(18.0, rel=0.1)
         assert results[0].utilization_percent == pytest.approx(90.0, rel=0.1)
         assert results[0].status == UtilizationStatus.CRITICAL
-    
+
     def test_normalize_fsxontap_string_capacity(self):
         """Test FSxONTAP with string capacity like '20 TiB'"""
         normalizer = AWSNormalizer()
@@ -338,11 +339,11 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].capacity_tb == pytest.approx(20.0, rel=0.1)
-    
+
     def test_normalize_fsxlustre(self):
         """Test FSx for Lustre (new service type)"""
         normalizer = AWSNormalizer()
@@ -361,7 +362,7 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "AWS"
@@ -371,7 +372,7 @@ class TestAWSNormalizer:
         assert results[0].utilization_percent == pytest.approx(84.6, rel=0.1)
         # 84.6% falls in WARNING range (80-85%), not HIGH (85-90%)
         assert results[0].status == UtilizationStatus.WARNING
-    
+
     def test_normalize_s3(self):
         """Test S3 (elastic storage, no utilization)"""
         normalizer = AWSNormalizer()
@@ -389,7 +390,7 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 1
         assert results[0].platform == "AWS"
@@ -397,7 +398,7 @@ class TestAWSNormalizer:
         assert results[0].capacity_tb == pytest.approx(310.0, rel=0.1)
         assert results[0].utilization_percent is None
         assert results[0].status == UtilizationStatus.NORMAL
-    
+
     def test_normalize_multiple_services(self):
         """Test file with multiple AWS service types"""
         normalizer = AWSNormalizer()
@@ -428,7 +429,7 @@ class TestAWSNormalizer:
                 }
             ]
         }
-        
+
         results = normalizer.normalize(raw_data)
         assert len(results) == 3
         assert results[0].system.startswith("EFS-")
@@ -438,34 +439,34 @@ class TestAWSNormalizer:
 
 class TestBaseNormalizerStringParsing:
     """Test string capacity parsing in base normalizer"""
-    
+
     def test_parse_tib_string(self):
         """Test parsing '2.25 TiB' format"""
         normalizer = NetAppNormalizer()
         value, unit = normalizer._parse_capacity_value("2.25 TiB")
         assert value == 2.25
         assert unit.lower() == "tib"
-    
+
     def test_parse_tb_string(self):
         """Test parsing '300 TB' format"""
         normalizer = NetAppNormalizer()
         value, unit = normalizer._parse_capacity_value("300 TB")
         assert value == 300.0
         assert unit.lower() == "tb"
-    
+
     def test_parse_number(self):
         """Test parsing regular numbers"""
         normalizer = NetAppNormalizer()
         value, unit = normalizer._parse_capacity_value(1024)
         assert value == 1024.0
         assert unit is None
-    
+
     def test_convert_string_to_tb(self):
         """Test full conversion of string to TB"""
         normalizer = NetAppNormalizer()
         result = normalizer._convert_to_tb("2.25 TiB", None)
         assert result == pytest.approx(2.25, rel=0.01)
-    
+
     def test_convert_negative_value(self):
         """Test that negative values return None"""
         normalizer = NetAppNormalizer()

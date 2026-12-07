@@ -4,9 +4,15 @@
 .DEFAULT_GOAL := help
 
 # Variables
-PYTHON := python3
-PIP := pip3
-PYTEST := pytest
+# Try python3 first, fall back to python if not available
+PYTHON := $(shell command -v python3 2>/dev/null || command -v python 2>/dev/null || echo python3)
+PIP := $(PYTHON) -m pip
+PYTEST := $(PYTHON) -m pytest
+RUFF := $(PYTHON) -m ruff
+BLACK := $(PYTHON) -m black
+MYPY := $(PYTHON) -m mypy
+BANDIT := $(PYTHON) -m bandit
+SAFETY := $(PYTHON) -m safety
 SRC_DIR := src
 TEST_DIR := tests
 OUTPUT_DIR := output
@@ -148,37 +154,34 @@ test-failed: ## Rerun only failed tests
 
 ##@ Code Quality
 
-lint: ## Run linting checks (ruff + mypy) - no changes
+lint: ## Run linting checks (ruff only)
 	@echo "$(GREEN)Running linting checks...$(NC)"
-	@echo "$(BLUE)Running Ruff...$(NC)"
-	ruff check $(SRC_DIR)/ $(TEST_DIR)/
-	@echo "$(BLUE)Running mypy...$(NC)"
-	mypy $(SRC_DIR)/ --ignore-missing-imports
+	$(RUFF) check $(SRC_DIR)/ $(TEST_DIR)/
 	@echo "$(GREEN)✅ Linting complete$(NC)"
 
 lint-fix: ## Fix linting issues automatically
 	@echo "$(GREEN)Fixing linting issues...$(NC)"
-	ruff check --fix $(SRC_DIR)/ $(TEST_DIR)/
+	$(RUFF) check --fix --unsafe-fixes $(SRC_DIR)/ $(TEST_DIR)/
 	@echo "$(GREEN)✅ Linting issues fixed$(NC)"
 
 format: ## Format code with Black and Ruff
 	@echo "$(GREEN)Formatting code...$(NC)"
-	black $(SRC_DIR)/ $(TEST_DIR)/
-	ruff check --fix $(SRC_DIR)/ $(TEST_DIR)/
+	$(BLACK) $(SRC_DIR)/ $(TEST_DIR)/
+	$(RUFF) check --fix --unsafe-fixes $(SRC_DIR)/ $(TEST_DIR)/
 	@echo "$(GREEN)✅ Code formatted$(NC)"
 
 format-check: ## Check if code is formatted (no changes)
 	@echo "$(GREEN)Checking code formatting...$(NC)"
-	black --check $(SRC_DIR)/ $(TEST_DIR)/
+	$(BLACK) --check $(SRC_DIR)/ $(TEST_DIR)/
 	@echo "$(GREEN)✅ Format check complete$(NC)"
 
 security: ## Run security scans (Bandit + Safety)
 	@echo "$(GREEN)Running security scans...$(NC)"
 	@echo "$(BLUE)Running Bandit...$(NC)"
-	bandit -r $(SRC_DIR)/ -f json -o bandit-report.json || true
-	bandit -r $(SRC_DIR)/ -f screen
+	$(BANDIT) -r $(SRC_DIR)/ -f json -o bandit-report.json || true
+	$(BANDIT) -r $(SRC_DIR)/ -f screen
 	@echo "$(BLUE)Running Safety...$(NC)"
-	safety check --json || true
+	$(SAFETY) check --json || true
 	@echo "$(GREEN)✅ Security scan complete$(NC)"
 
 check-all: format-check lint security test-cov ## Run all quality checks

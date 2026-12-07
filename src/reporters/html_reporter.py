@@ -1,7 +1,7 @@
-from pathlib import Path
-from jinja2 import Template
 from datetime import datetime
+from pathlib import Path
 
+from jinja2 import Template
 
 HTML_TEMPLATE = """
 <!DOCTYPE html>
@@ -36,7 +36,7 @@ HTML_TEMPLATE = """
     <div class="container">
         <h1>Storage Capacity Report</h1>
         <p>Generated: {{ generated_at }}</p>
-        
+
         <div class="summary">
             <div class="metric">
                 <div class="metric-value">{{ summary.total_resources }}</div>
@@ -55,19 +55,19 @@ HTML_TEMPLATE = """
                 <div class="metric-label">Overall Utilization</div>
             </div>
         </div>
-        
+
         {% if critical_resources %}
         <div class="alert alert-danger">
             <strong>⚠ Critical Alert:</strong> {{ critical_resources|length }} resource(s) at or above 90% capacity
         </div>
         {% endif %}
-        
+
         {% if failed_systems %}
         <div class="alert alert-warning">
             <strong>⚠ Collection Failures:</strong> {{ failed_systems|length }} system(s) failed to respond
         </div>
         {% endif %}
-        
+
         <h2>Resources by Status</h2>
         <div class="summary">
             {% for status, count in summary.status_breakdown.items() %}
@@ -77,7 +77,7 @@ HTML_TEMPLATE = """
             </div>
             {% endfor %}
         </div>
-        
+
         {% if at_risk_resources %}
         <h2>At-Risk Resources (≥80% Utilization)</h2>
         <table>
@@ -107,7 +107,7 @@ HTML_TEMPLATE = """
             </tbody>
         </table>
         {% endif %}
-        
+
         <h2>All Resources</h2>
         <table>
             <thead>
@@ -135,7 +135,7 @@ HTML_TEMPLATE = """
                 {% endfor %}
             </tbody>
         </table>
-        
+
         {% if failed_systems %}
         <h2>Failed Collections</h2>
         <table>
@@ -159,7 +159,7 @@ HTML_TEMPLATE = """
             </tbody>
         </table>
         {% endif %}
-        
+
         <div class="footer">
             Storage Automation System | Multi-Platform Capacity Monitoring
         </div>
@@ -172,7 +172,7 @@ HTML_TEMPLATE = """
 class HTMLReporter:
     def generate(self, summary, resources, at_risk_resources, critical_resources, failed_systems, output_path: Path):
         template = Template(HTML_TEMPLATE)
-        
+
         html_content = template.render(
             generated_at=datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             summary=summary,
@@ -181,9 +181,9 @@ class HTMLReporter:
             critical_resources=critical_resources,
             failed_systems=failed_systems
         )
-        
+
         output_path.parent.mkdir(parents=True, exist_ok=True)
         with open(output_path, 'w') as f:
             f.write(html_content)
-        
+
         return output_path

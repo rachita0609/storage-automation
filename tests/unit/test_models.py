@@ -1,5 +1,6 @@
 from datetime import datetime
-from src.models import NormalizedStorage, UtilizationStatus, CollectionStatus, CollectionResult
+
+from src.models import CollectionResult, CollectionStatus, NormalizedStorage, UtilizationStatus
 
 
 class TestUtilizationStatus:
@@ -15,7 +16,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.NORMAL
-    
+
     def test_classification_warning(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -28,7 +29,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.WARNING
-    
+
     def test_classification_high(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -41,7 +42,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.HIGH
-    
+
     def test_classification_critical(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -54,7 +55,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.CRITICAL
-    
+
     def test_classification_boundary_80(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -67,7 +68,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.WARNING
-    
+
     def test_classification_boundary_85(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -80,7 +81,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.HIGH
-    
+
     def test_classification_boundary_90(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -93,7 +94,7 @@ class TestUtilizationStatus:
             timestamp=datetime.now()
         )
         assert storage.classify_status() == UtilizationStatus.CRITICAL
-    
+
     def test_classification_unknown_no_utilization(self):
         storage = NormalizedStorage(
             platform="Test",
@@ -119,7 +120,7 @@ class TestCollectionResult:
         assert result.status == CollectionStatus.SUCCESS
         assert result.data is not None
         assert result.error is None
-    
+
     def test_collection_timeout(self):
         result = CollectionResult(
             system="test-system",

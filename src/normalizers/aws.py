@@ -1,10 +1,10 @@
-from typing import List
-from .base import BaseNormalizer
+
 from ..models import NormalizedStorage, UtilizationStatus
+from .base import BaseNormalizer
 
 
 class AWSNormalizer(BaseNormalizer):
-    def normalize(self, raw_data: dict) -> List[NormalizedStorage]:
+    def normalize(self, raw_data: dict) -> list[NormalizedStorage]:
         """
         Normalize AWS data from assessment format.
         Assessment format has 'resources' array with 'service' field.
@@ -12,10 +12,10 @@ class AWSNormalizer(BaseNormalizer):
         """
         results = []
         resources = raw_data.get('resources', [])
-        
+
         for resource in resources:
             service = resource.get('service', '').upper()
-            
+
             if service == 'EFS':
                 results.append(self._normalize_efs(resource))
             elif service == 'FSXONTAP':
@@ -24,14 +24,14 @@ class AWSNormalizer(BaseNormalizer):
                 results.append(self._normalize_fsxlustre(resource))
             elif service == 'S3':
                 results.append(self._normalize_s3(resource))
-        
+
         return results
-    
+
     def _normalize_efs(self, raw_data: dict) -> NormalizedStorage:
         """EFS uses elastic storage - no fixed capacity or utilization"""
         storage_bytes = raw_data.get('storage_bytes')
         capacity_tb = self._convert_to_tb(storage_bytes, 'bytes')
-        
+
         normalized = NormalizedStorage(
             platform="AWS",
             system=f"EFS-{raw_data.get('region', 'unknown')}",
@@ -50,17 +50,17 @@ class AWSNormalizer(BaseNormalizer):
             }
         )
         return normalized
-    
+
     def _normalize_fsxontap(self, raw_data: dict) -> NormalizedStorage:
         """FSx for NetApp ONTAP - has fixed capacity with utilization"""
         capacity_gib = raw_data.get('capacity_gib')
         used_gib = raw_data.get('used_gib')
-        
+
         # Handle string values like "20 TiB"
         capacity_tb = self._convert_to_tb(capacity_gib, 'gib')
         used_tb = self._convert_to_tb(used_gib, 'gib')
-        utilization = self._calculate_utilization(used_gib, capacity_gib) if isinstance(used_gib, (int, float)) and isinstance(capacity_gib, (int, float)) else None
-        
+        utilization = self._calculate_utilization(used_gib, capacity_gib) if isinstance(used_gib, int | float) and isinstance(capacity_gib, int | float) else None
+
         normalized = NormalizedStorage(
             platform="AWS",
             system=f"FSxONTAP-{raw_data.get('region', 'unknown')}",
@@ -80,17 +80,17 @@ class AWSNormalizer(BaseNormalizer):
         )
         normalized.status = normalized.classify_status()
         return normalized
-    
+
     def _normalize_fsxlustre(self, raw_data: dict) -> NormalizedStorage:
         """FSx for Lustre - high-performance filesystem"""
         capacity_tib = raw_data.get('capacity_tib')
         used_tib = raw_data.get('used_tib')
-        
+
         # TiB is already the base unit for Lustre
         capacity_tb = self._convert_to_tb(capacity_tib, 'tib')
         used_tb = self._convert_to_tb(used_tib, 'tib')
-        utilization = self._calculate_utilization(used_tib, capacity_tib) if isinstance(used_tib, (int, float)) and isinstance(capacity_tib, (int, float)) else None
-        
+        utilization = self._calculate_utilization(used_tib, capacity_tib) if isinstance(used_tib, int | float) and isinstance(capacity_tib, int | float) else None
+
         normalized = NormalizedStorage(
             platform="AWS",
             system=f"FSxLustre-{raw_data.get('region', 'unknown')}",
@@ -110,12 +110,12 @@ class AWSNormalizer(BaseNormalizer):
         )
         normalized.status = normalized.classify_status()
         return normalized
-    
+
     def _normalize_s3(self, raw_data: dict) -> NormalizedStorage:
         """S3 uses elastic storage - no fixed capacity or utilization"""
         storage_bytes = raw_data.get('storage_bytes')
         capacity_tb = self._convert_to_tb(storage_bytes, 'bytes')
-        
+
         normalized = NormalizedStorage(
             platform="AWS",
             system=f"S3-{raw_data.get('region', 'unknown')}",
