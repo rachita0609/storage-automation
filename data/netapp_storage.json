@@ -1,0 +1,393 @@
+{
+  "dataset_version": "1.0",
+  "synthetic": true,
+  "schema_note": "Intentionally simplified; not an exact ONTAP API response.",
+  "collection_id": "coll-20261201-1200",
+  "cluster": {
+    "name": "synthetic-lab-nas-01",
+    "serial": "SYN-NA-001",
+    "region": "us-east",
+    "health": "degraded",
+    "management_status": "reachable"
+  },
+  "volumes": [
+    {
+      "resource_id": "netapp:svm_research:research_genomics",
+      "name": "research_genomics",
+      "svm": "svm_research",
+      "protocol": "NFS",
+      "size_bytes": 54975581388800,
+      "used_bytes": 43100855808819,
+      "snapshot_bytes": 4947802324992,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Research Genomics",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 18
+      }
+    },
+    {
+      "resource_id": "netapp:svm_research:research_imaging",
+      "name": "research_imaging",
+      "svm": "svm_research",
+      "protocol": "NFS",
+      "size_bytes": 35184372088832,
+      "used_bytes": 28147497671065,
+      "snapshot_bytes": 1407374883553,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Research Imaging",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 22
+      }
+    },
+    {
+      "resource_id": "netapp:svm_lab:lab_results",
+      "name": "lab_results",
+      "svm": "svm_lab",
+      "protocol": "SMB",
+      "size_bytes": 21990232555520,
+      "used_bytes": 18669707439636,
+      "snapshot_bytes": 2638827906662,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Laboratory Systems",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 35
+      }
+    },
+    {
+      "resource_id": "netapp:svm_lab:lab_archive",
+      "name": "lab_archive",
+      "svm": "svm_lab",
+      "protocol": "SMB",
+      "size_bytes": 109951162777600,
+      "used_bytes": 93458488360960,
+      "snapshot_bytes": 10995116277760,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Laboratory Systems",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "lagging",
+        "lag_minutes": 485
+      }
+    },
+    {
+      "resource_id": "netapp:svm_hpc:hpc_projects",
+      "name": "hpc_projects",
+      "svm": "svm_hpc",
+      "protocol": "NFS",
+      "size_bytes": 131941395333120,
+      "used_bytes": 118615314404474,
+      "snapshot_bytes": 3958241859993,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "HPC",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 64
+      }
+    },
+    {
+      "resource_id": "netapp:svm_hpc:hpc_scratch",
+      "name": "hpc_scratch",
+      "svm": "svm_hpc",
+      "protocol": "NFS",
+      "size_bytes": 197912092999680,
+      "used_bytes": 178120883699712,
+      "snapshot_bytes": 1979120929996,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "HPC",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_clinical:clinical_exchange",
+      "name": "clinical_exchange",
+      "svm": "svm_clinical",
+      "protocol": "SMB",
+      "size_bytes": 16492674416640,
+      "used_bytes": 15865952788807,
+      "snapshot_bytes": 2968681394995,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Clinical Data",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 14
+      }
+    },
+    {
+      "resource_id": "netapp:svm_dev:analytics_dev",
+      "name": "analytics_dev",
+      "svm": "svm_dev",
+      "protocol": "NFS",
+      "size_bytes": 13194139533312,
+      "used_bytes": 9512974603517,
+      "snapshot_bytes": 263882790666,
+      "state": "online",
+      "environment": "Development",
+      "owner_group": "Data Analytics",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_ops:automation_logs",
+      "name": "automation_logs",
+      "svm": "svm_ops",
+      "protocol": "NFS",
+      "size_bytes": 8796093022208,
+      "used_bytes": 5893382324879,
+      "snapshot_bytes": 1847179534663,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Infrastructure Operations",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 8
+      }
+    },
+    {
+      "resource_id": "netapp:svm_legacy:legacy_apps",
+      "name": "legacy_apps",
+      "svm": "svm_legacy",
+      "protocol": "SMB",
+      "size_bytes": 19791209299968,
+      "used_bytes": null,
+      "snapshot_bytes": 1583296743997,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Legacy Apps",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 45
+      }
+    },
+    {
+      "resource_id": "netapp:svm_quality:quality_docs",
+      "name": "quality_docs",
+      "svm": "svm_quality",
+      "protocol": "SMB",
+      "size_bytes": 10995116277760,
+      "used_bytes": 6849957441044,
+      "snapshot_bytes": 439804651110,
+      "state": "offline",
+      "environment": "Production",
+      "owner_group": "Quality",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 12
+      }
+    },
+    {
+      "resource_id": "netapp:svm_research:research_raw",
+      "name": "research_raw",
+      "svm": "svm_research",
+      "protocol": "NFS",
+      "size_bytes": 43980465111040,
+      "used_bytes": 40637949762600,
+      "snapshot_bytes": 3078632557772,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Research Genomics",
+      "collection_time": "2026-11-28T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "lagging",
+        "lag_minutes": 210
+      }
+    },
+    {
+      "resource_id": "netapp:svm_lab:lab_temp",
+      "name": "lab_temp",
+      "svm": "svm_lab",
+      "protocol": "SMB",
+      "size_bytes": 5497558138880,
+      "used_bytes": "2.25 TiB",
+      "snapshot_bytes": 0,
+      "state": "online",
+      "environment": "Test",
+      "owner_group": "Laboratory Systems",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_test:invalid_capacity",
+      "name": "invalid_capacity",
+      "svm": "svm_test",
+      "protocol": "NFS",
+      "size_bytes": 4398046511104,
+      "used_bytes": 4837851162214,
+      "snapshot_bytes": 43980465111,
+      "state": "online",
+      "environment": "Test",
+      "owner_group": "Infrastructure Operations",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_test:negative_snapshot",
+      "name": "negative_snapshot",
+      "svm": "svm_test",
+      "protocol": "NFS",
+      "size_bytes": 2199023255552,
+      "used_bytes": 879609302220,
+      "snapshot_bytes": -1024,
+      "state": "online",
+      "environment": "Test",
+      "owner_group": "Infrastructure Operations",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_clinical:unprotected_critical",
+      "name": "unprotected_critical",
+      "svm": "svm_clinical",
+      "protocol": "NFS",
+      "size_bytes": 27487790694400,
+      "used_bytes": 24079304648294,
+      "snapshot_bytes": 1649267441664,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Clinical Data",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_corp:finance_share",
+      "name": "finance_share",
+      "svm": "svm_corp",
+      "protocol": "SMB",
+      "size_bytes": 13194139533312,
+      "used_bytes": 10542117487116,
+      "snapshot_bytes": 659706976665,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Finance",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 16
+      }
+    },
+    {
+      "resource_id": "netapp:svm_eng:engineering",
+      "name": "engineering",
+      "svm": "svm_eng",
+      "protocol": "NFS",
+      "size_bytes": 38482906972160,
+      "used_bytes": 32133227321753,
+      "snapshot_bytes": 1154487209164,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Engineering",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 28
+      }
+    },
+    {
+      "resource_id": "netapp:svm_research:research_models",
+      "name": "research_models",
+      "svm": "svm_research",
+      "protocol": "NFS",
+      "size_bytes": 24189255811072,
+      "used_bytes": 22060601299697,
+      "snapshot_bytes": 3386495813550,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "AI Research",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 95
+      }
+    },
+    {
+      "resource_id": "netapp:svm_ops:backup_staging",
+      "name": "backup_staging",
+      "svm": "svm_ops",
+      "protocol": "NFS",
+      "size_bytes": 65970697666560,
+      "used_bytes": 35690147437608,
+      "snapshot_bytes": 1319413953331,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Infrastructure Operations",
+      "collection_time": "2026-12-01T12:00:00Z",
+      "replication": {
+        "enabled": false,
+        "status": "not_configured",
+        "lag_minutes": null
+      }
+    },
+    {
+      "resource_id": "netapp:svm_research:research_imaging",
+      "name": "research_imaging",
+      "svm": "svm_research",
+      "protocol": "NFS",
+      "size_bytes": 35184372088832,
+      "used_bytes": 28675263252398,
+      "snapshot_bytes": 1407374883553,
+      "state": "online",
+      "environment": "Production",
+      "owner_group": "Research Imaging",
+      "collection_time": "2026-12-01T12:05:00Z",
+      "replication": {
+        "enabled": true,
+        "status": "healthy",
+        "lag_minutes": 22
+      }
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "dataset_version": "1.0",
+  "synthetic": true,
+  "collection_time": "2026-12-01T12:00:00Z",
+  "systems": [
+    {
+      "system_id": "system-01",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-01",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 746,
+      "error": null
+    },
+    {
+      "system_id": "system-02",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-02",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 775,
+      "error": null
+    },
+    {
+      "system_id": "system-03",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-03",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1849,
+      "error": null
+    },
+    {
+      "system_id": "system-04",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-04",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 380,
+      "error": null
+    },
+    {
+      "system_id": "system-05",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-05",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1683,
+      "error": null
+    },
+    {
+      "system_id": "system-06",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-06",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 2037,
+      "error": null
+    },
+    {
+      "system_id": "system-07",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-07",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1149,
+      "error": null
+    },
+    {
+      "system_id": "system-08",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-08",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 167,
+      "error": null
+    },
+    {
+      "system_id": "system-09",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-09",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 589,
+      "error": null
+    },
+    {
+      "system_id": "system-10",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-10",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 2319,
+      "error": null
+    },
+    {
+      "system_id": "system-11",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-11",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1513,
+      "error": null
+    },
+    {
+      "system_id": "system-12",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-12",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1322,
+      "error": null
+    },
+    {
+      "system_id": "system-13",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-13",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 767,
+      "error": null
+    },
+    {
+      "system_id": "system-14",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-14",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 133,
+      "error": null
+    },
+    {
+      "system_id": "system-15",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-15",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1198,
+      "error": null
+    },
+    {
+      "system_id": "system-16",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-16",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 851,
+      "error": null
+    },
+    {
+      "system_id": "system-17",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-17",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 555,
+      "error": null
+    },
+    {
+      "system_id": "system-18",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-18",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1342,
+      "error": null
+    },
+    {
+      "system_id": "system-19",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-19",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 2199,
+      "error": null
+    },
+    {
+      "system_id": "system-20",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-20",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 934,
+      "error": null
+    },
+    {
+      "system_id": "system-21",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-21",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1651,
+      "error": null
+    },
+    {
+      "system_id": "system-22",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-22",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 2329,
+      "error": null
+    },
+    {
+      "system_id": "system-23",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-23",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 122,
+      "error": null
+    },
+    {
+      "system_id": "system-24",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-24",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1447,
+      "error": null
+    },
+    {
+      "system_id": "system-25",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-25",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 199,
+      "error": null
+    },
+    {
+      "system_id": "system-26",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-26",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 1606,
+      "error": null
+    },
+    {
+      "system_id": "system-27",
+      "platform": "powerscale",
+      "endpoint": "https://synthetic-api.local/system-27",
+      "status": "timeout",
+      "http_status": null,
+      "duration_ms": 10000,
+      "error": "Connection timed out after 10 seconds"
+    },
+    {
+      "system_id": "system-28",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-28",
+      "status": "success",
+      "http_status": 200,
+      "duration_ms": 357,
+      "error": null
+    },
+    {
+      "system_id": "system-29",
+      "platform": "netapp",
+      "endpoint": "https://synthetic-api.local/system-29",
+      "status": "timeout",
+      "http_status": null,
+      "duration_ms": 10000,
+      "error": "Connection timed out after 10 seconds"
+    },
+    {
+      "system_id": "system-30",
+      "platform": "aws",
+      "endpoint": "https://synthetic-api.local/system-30",
+      "status": "invalid_json",
+      "http_status": null,
+      "duration_ms": 10000,
+      "error": "Unexpected end of JSON input"
+    }
+  ]
+}
