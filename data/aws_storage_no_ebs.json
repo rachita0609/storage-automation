@@ -1,0 +1,181 @@
+{
+  "dataset_version": "1.0",
+  "synthetic": true,
+  "schema_note": "Contains EFS, FSx for NetApp ONTAP, FSx for Lustre and S3 only. EBS is intentionally excluded. Simplified assessment schema.",
+  "account": "synthetic-enterprise-prod",
+  "resources": [
+    {
+      "resource_id": "efs:fs-001",
+      "service": "EFS",
+      "name": "eks-shared-prod",
+      "region": "us-east-1",
+      "storage_bytes": 8796093022208,
+      "performance_mode": "generalPurpose",
+      "throughput_mode": "elastic",
+      "encrypted": true,
+      "lifecycle_policy": "AFTER_30_DAYS",
+      "mount_targets": [
+        "us-east-1a",
+        "us-east-1b",
+        "us-east-1c"
+      ],
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "efs:fs-002",
+      "service": "EFS",
+      "name": "research-shared-dev",
+      "region": "us-east-1",
+      "storage_bytes": 912680550400,
+      "performance_mode": "generalPurpose",
+      "throughput_mode": "bursting",
+      "encrypted": false,
+      "lifecycle_policy": null,
+      "mount_targets": [
+        "us-east-1a"
+      ],
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "efs:fs-003",
+      "service": "EFS",
+      "name": "analytics-shared-prod",
+      "region": "eu-west-1",
+      "storage_bytes": 25288767438848,
+      "performance_mode": "maxIO",
+      "throughput_mode": "provisioned",
+      "provisioned_throughput_mibps": 256,
+      "encrypted": true,
+      "lifecycle_policy": "AFTER_90_DAYS",
+      "mount_targets": [
+        "eu-west-1a",
+        "eu-west-1b"
+      ],
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxontap:fs-101",
+      "service": "FSxONTAP",
+      "name": "lab-fsx-prod",
+      "region": "us-east-1",
+      "capacity_gib": 20480,
+      "used_gib": 18432,
+      "deployment_type": "MULTI_AZ_2",
+      "throughput_capacity_mbps": 1024,
+      "encrypted": true,
+      "backup_retention_days": 14,
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxontap:fs-102",
+      "service": "FSxONTAP",
+      "name": "research-fsx-prod",
+      "region": "us-east-1",
+      "capacity_gib": 51200,
+      "used_gib": 43008,
+      "deployment_type": "MULTI_AZ_1",
+      "throughput_capacity_mbps": 2048,
+      "encrypted": true,
+      "backup_retention_days": 7,
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxontap:fs-103",
+      "service": "FSxONTAP",
+      "name": "legacy-fsx-singleaz",
+      "region": "us-east-1",
+      "capacity_gib": 10240,
+      "used_gib": 9728,
+      "deployment_type": "SINGLE_AZ_2",
+      "throughput_capacity_mbps": 512,
+      "encrypted": true,
+      "backup_retention_days": 0,
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxlustre:fs-201",
+      "service": "FSxLustre",
+      "name": "hpc-scratch",
+      "region": "us-east-1",
+      "capacity_tib": 120,
+      "used_tib": 101.5,
+      "deployment_type": "SCRATCH_2",
+      "throughput_per_tib_mbps": 200,
+      "encrypted": true,
+      "linked_s3_bucket": "s3://synthetic-hpc-data",
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxlustre:fs-202",
+      "service": "FSxLustre",
+      "name": "hpc-persistent",
+      "region": "us-east-1",
+      "capacity_tib": 240,
+      "used_tib": 217.2,
+      "deployment_type": "PERSISTENT_2",
+      "throughput_per_tib_mbps": 250,
+      "encrypted": true,
+      "linked_s3_bucket": "s3://synthetic-hpc-persistent",
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "s3:research-archive",
+      "service": "S3",
+      "name": "synthetic-research-archive",
+      "region": "us-east-1",
+      "storage_bytes": 340848604610560,
+      "object_count": 138000000,
+      "storage_class_distribution": {
+        "STANDARD": 12,
+        "STANDARD_IA": 28,
+        "DEEP_ARCHIVE": 60
+      },
+      "versioning": "Enabled",
+      "encryption": "aws:kms",
+      "public_access_block": true,
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "s3:lab-exchange",
+      "service": "S3",
+      "name": "synthetic-lab-exchange",
+      "region": "us-east-1",
+      "storage_bytes": 15393162788864,
+      "object_count": 22000000,
+      "storage_class_distribution": {
+        "STANDARD": 100
+      },
+      "versioning": "Suspended",
+      "encryption": "AES256",
+      "public_access_block": false,
+      "collection_time": "2026-12-01T12:00:00Z"
+    },
+    {
+      "resource_id": "s3:stale-metrics",
+      "service": "S3",
+      "name": "synthetic-stale-metrics",
+      "region": "ap-northeast-1",
+      "storage_bytes": 4398046511104,
+      "object_count": 500000,
+      "storage_class_distribution": {
+        "STANDARD": 90,
+        "GLACIER_IR": 10
+      },
+      "versioning": "Enabled",
+      "encryption": "aws:kms",
+      "public_access_block": true,
+      "collection_time": "2026-11-23T12:00:00Z"
+    },
+    {
+      "resource_id": "fsxontap:fs-104",
+      "service": "FSxONTAP",
+      "name": "bad-string-capacity",
+      "region": "eu-west-1",
+      "capacity_gib": "20 TiB",
+      "used_gib": 17000,
+      "deployment_type": "MULTI_AZ_1",
+      "encrypted": true,
+      "collection_time": "2026-12-01T12:00:00Z"
+    }
+  ]
+}

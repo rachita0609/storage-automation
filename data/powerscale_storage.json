@@ -1,0 +1,158 @@
+{
+  "dataset_version": "1.0",
+  "synthetic": true,
+  "schema_note": "Intentionally simplified; not an exact OneFS API response.",
+  "systems": [
+    {
+      "system": "synthetic-hpc-powerscale-01",
+      "onefs_version": "9.x-synthetic",
+      "region": "us-east",
+      "pools": [
+        {
+          "resource_id": "powerscale:hpc01:performance",
+          "pool": "performance",
+          "node_count": 6,
+          "total_tb": 720,
+          "available_tb": 47.5,
+          "protection": "N+2d:1n",
+          "health": "OK",
+          "collection_time": "2026-12-01T12:00:00Z"
+        },
+        {
+          "resource_id": "powerscale:hpc01:archive",
+          "pool": "archive",
+          "node_count": 6,
+          "total_tb": 960,
+          "available_tb": 431,
+          "protection": "N+2d:1n",
+          "health": "OK",
+          "collection_time": "2026-12-01T12:00:00Z"
+        },
+        {
+          "resource_id": "powerscale:hpc01:scratch",
+          "pool": "scratch",
+          "node_count": 4,
+          "total_tb": 480,
+          "available_tb": 38,
+          "protection": "N+1",
+          "health": "DEGRADED",
+          "collection_time": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "protocol_metrics": {
+        "nfs": {
+          "clients": 684,
+          "read_latency_ms": 18.2,
+          "write_latency_ms": 27.8
+        },
+        "smb": {
+          "clients": 43,
+          "read_latency_ms": 3.1,
+          "write_latency_ms": 4.2
+        }
+      }
+    },
+    {
+      "system": "synthetic-lab-powerscale-01",
+      "onefs_version": "9.x-synthetic",
+      "region": "eu-central",
+      "pools": [
+        {
+          "resource_id": "powerscale:lab01:data",
+          "pool": "data",
+          "node_count": 8,
+          "total_tb": 1024,
+          "available_tb": 155,
+          "protection": "N+2d:1n",
+          "health": "OK",
+          "collection_time": "2026-12-01T12:00:00Z"
+        },
+        {
+          "resource_id": "powerscale:lab01:archive",
+          "pool": "archive",
+          "node_count": 4,
+          "total_tb": 640,
+          "available_tb": 64,
+          "protection": "N+2d:1n",
+          "health": "OK",
+          "collection_time": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "protocol_metrics": {
+        "nfs": {
+          "clients": 250,
+          "read_latency_ms": 4.4,
+          "write_latency_ms": 5.7
+        },
+        "smb": {
+          "clients": 380,
+          "read_latency_ms": 6.2,
+          "write_latency_ms": 7.9
+        }
+      }
+    },
+    {
+      "system": "synthetic-dr-powerscale-01",
+      "onefs_version": "9.x-synthetic",
+      "region": "us-west",
+      "pools": [
+        {
+          "resource_id": "powerscale:dr01:replica",
+          "pool": "replica",
+          "node_count": 6,
+          "total_tb": 900,
+          "available_tb": null,
+          "protection": "N+2d:1n",
+          "health": "UNKNOWN",
+          "collection_time": "2026-12-01T12:00:00Z"
+        }
+      ],
+      "protocol_metrics": {
+        "nfs": {
+          "clients": 0,
+          "read_latency_ms": null,
+          "write_latency_ms": null
+        },
+        "smb": {
+          "clients": 0,
+          "read_latency_ms": null,
+          "write_latency_ms": null
+        }
+      }
+    },
+    {
+      "system": "synthetic-test-powerscale-01",
+      "onefs_version": "9.x-synthetic",
+      "region": "us-east",
+      "pools": [
+        {
+          "resource_id": "powerscale:test01:negative",
+          "pool": "test",
+          "node_count": 3,
+          "total_tb": 120,
+          "available_tb": -4,
+          "protection": "N+1",
+          "health": "OK",
+          "collection_time": "2026-12-01T12:00:00Z"
+        },
+        {
+          "resource_id": "powerscale:hpc01:oldpool",
+          "pool": "oldpool",
+          "node_count": 3,
+          "total_tb": "300 TB",
+          "available_tb": 21,
+          "protection": "N+1",
+          "health": "OK",
+          "collection_time": "2026-11-21T12:00:00Z"
+        }
+      ],
+      "protocol_metrics": {
+        "nfs": {
+          "clients": 15,
+          "read_latency_ms": 2.0,
+          "write_latency_ms": 2.5
+        }
+      }
+    }
+  ]
+}

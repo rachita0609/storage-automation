@@ -1,0 +1,6 @@
+{
+  "platform": "netapp",
+  "cluster": "synthetic-broken-01",
+  "volumes": [
+    {"name": "incomplete", "size_bytes": 10995116277760, "used_bytes": 8796093022208}
+  
